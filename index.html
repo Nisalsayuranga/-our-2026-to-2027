@@ -28,26 +28,43 @@
 
     .btn-primary {
       background: linear-gradient(135deg, #ff4d8d, #ff85b3);
-      color: #fff; border: none; padding: 14px 30px; border-radius: 999px;
-      font-size: 1rem; font-weight: bold; cursor: pointer;
+      color: #fff; border: none; padding: 13px 26px; border-radius: 999px;
+      font-size: 0.98rem; font-weight: bold; cursor: pointer;
       box-shadow: 0 8px 25px rgba(255, 77, 141, 0.45); transition: transform 0.15s;
     }
     .btn-primary:active { transform: scale(0.95); }
 
+    .btn-curtain {
+      background: linear-gradient(135deg, #f59e0b, #fbbf24);
+      color: #1f0d2b; border: 2px solid #fff3c4; padding: 12px 24px; border-radius: 999px;
+      font-size: 0.98rem; font-weight: 800; cursor: pointer;
+      box-shadow: 0 0 24px rgba(251, 191, 36, 0.65); animation: pulseBtn 1.5s infinite;
+    }
+    @keyframes pulseBtn {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
     /* Top Task Tracker HUD */
     #taskBar {
       position: fixed; top: 14px; left: 50%; transform: translateX(-50%);
-      z-index: 25; background: rgba(18, 10, 28, 0.82); backdrop-filter: blur(8px);
+      z-index: 25; background: rgba(18, 10, 28, 0.84); backdrop-filter: blur(8px);
       border: 1px solid rgba(255, 133, 179, 0.4); border-radius: 16px;
-      padding: 10px 18px; text-align: center; width: 92%; max-width: 440px;
+      padding: 10px 18px; text-align: center; width: 92%; max-width: 450px;
       display: none;
     }
     #taskTitle { font-size: 0.9rem; font-weight: bold; color: #ffd166; margin-bottom: 4px; }
     #taskSub { font-size: 0.8rem; color: #f5dce8; }
 
-    /* Action Trigger Button (Quiz / Bubbles / Finale) */
+    /* Curtain Prompt Button (Appears when near a closed curtain) */
+    #curtainPromptWrap {
+      position: fixed; bottom: 138px; left: 50%; transform: translateX(-50%);
+      z-index: 32; display: none;
+    }
+
+    /* Dynamic Stage Action Buttons */
     #stageActionWrap {
-      position: fixed; bottom: 82px; left: 50%; transform: translateX(-50%);
+      position: fixed; bottom: 78px; left: 50%; transform: translateX(-50%);
       z-index: 30; display: none; gap: 10px; flex-wrap: wrap; justify-content: center; width: 92%;
     }
 
@@ -58,8 +75,8 @@
       width: 92%; max-width: 480px;
     }
     .hud-btn {
-      background: rgba(25, 16, 34, 0.82); backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 133, 179, 0.4); color: #fff;
+      background: rgba(25, 16, 34, 0.85); backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 133, 179, 0.45); color: #fff;
       padding: 10px 16px; border-radius: 999px; font-size: 0.88rem; cursor: pointer;
     }
     .hud-btn.active { background: #ff4d8d; border-color: #ff85b3; }
@@ -86,15 +103,13 @@
     .quiz-opt {
       width: 100%; background: #2c1c3d; border: 1px solid #593b78; color: #fff;
       padding: 12px 14px; border-radius: 12px; margin-bottom: 10px; font-size: 0.95rem;
-      cursor: pointer; transition: background 0.2s, transform 0.15s; text-align: left;
+      cursor: pointer; transition: background 0.2s; text-align: left;
     }
     .quiz-opt:hover { background: #3f2757; border-color: #ff85b3; }
     #quizReaction { color: #ffd166; font-size: 0.95rem; min-height: 24px; margin: 10px 0; font-weight: 500; }
 
     /* Stage 4: Pop the Bad Bubbles */
-    #bubbleArea {
-      display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin: 18px 0;
-    }
+    #bubbleArea { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin: 18px 0; }
     .bad-bubble {
       background: radial-gradient(circle at 30% 30%, #4b3b5c, #241930);
       border: 2px solid #9d82ba; color: #e2d4f0; padding: 14px 18px;
@@ -102,10 +117,7 @@
       transition: transform 0.2s, opacity 0.2s; animation: floatBubble 2.5s infinite ease-in-out;
     }
     .bad-bubble.popped { transform: scale(1.4); opacity: 0; pointer-events: none; }
-    @keyframes floatBubble {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-6px); }
-    }
+    @keyframes floatBubble { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
 
     /* Finale Love Question */
     .love-btns { display: flex; gap: 14px; justify-content: center; align-items: center; margin-top: 22px; flex-wrap: wrap; }
@@ -129,7 +141,7 @@
   <!-- STAGE 1: INTRO & LIGHT UP 2026 -->
   <div id="intro">
     <h1>✨ 2026 → 2027 ✨</h1>
-    <p>2026 අවුරුද්දේ අපේ ලස්සනම මතකයන් ටික 2027 අලුත් අවුරුද්දට අරන් යමුද? මුලින්ම පහළ button එක ඔබාගෙන ඉඳලා 2026 මතක කෞතුකාගාරය එළිය කරන්න.</p>
+    <p>2026 අවුරුද්දේ අපේ ලස්සනම මතකයන් 20ක් එක්ක 2027 අලුත් අවුරුද්දට යමු. මුලින්ම පහළ button එක ඔබාගෙන ඉඳලා මතක කෞතුකාගාරය එළිය කරන්න.</p>
     <div class="charge-wrap">
       <div class="charge-bar-bg"><div id="chargeFill"></div></div>
       <button class="btn-primary" id="chargeBtn">Hold to Light Up 2026 ✨</button>
@@ -138,8 +150,13 @@
 
   <!-- TOP TASK TRACKER -->
   <div id="taskBar">
-    <div id="taskTitle">Task 1: Pack 2026 Memories for 2027 💼</div>
-    <div id="taskSub">Tap any photo on the walls to pack it (0 / 5)</div>
+    <div id="taskTitle">Task 1: Open Curtains & Pack Memories 💼</div>
+    <div id="taskSub">Walk near a photo, click "Open Curtain", then tap it to zoom & pack (0 / 5)</div>
+  </div>
+
+  <!-- NEARBY CURTAIN BUTTON -->
+  <div id="curtainPromptWrap">
+    <button class="btn-curtain" id="openCurtainBtn">✨ Open Curtain</button>
   </div>
 
   <!-- DYNAMIC STAGE ACTION BUTTONS -->
@@ -207,7 +224,7 @@
       <div class="letter-text">
         <!-- YOUR 2027 LETTER: මෙතන ඔයාගේ 2027 අලුත් අවුරුදු ලියුම වෙනස් කරගන්න -->
         My Dearest,<br><br>
-        2026 was so special because I got to spend it with you. Every laugh, every little moment, and every memory on these walls is something I’m carrying straight into 2027.<br><br>
+        2026 was so special because I got to spend it with you. Every laugh, every little moment, and every memory behind these curtains is something I’m carrying straight into 2027.<br><br>
         Let’s leave all the stress and silly fights back in 2026, and step into 2027 with even more love, happiness, and adventures together. Thank you for being mine. Happy New Year 2027! 🎆❤️<br><br>
         Forever yours.
       </div>
@@ -236,27 +253,29 @@
       console.warn('Using placeholder frames.');
     }
 
-    const totalFrames = Math.max(6, photoUrls.length);
-    const targetPackCount = Math.min(5, totalFrames);
+    // 20 frames total (10 Left + 10 Right), or more if user uploads > 20
+    const totalFrames = Math.max(20, photoUrls.length);
+    const targetPackCount = 5;
     const pairs = Math.ceil(totalFrames / 2);
-    const spacing = 5.5;
+    const spacing = 5.6;
     const hallLength = pairs * spacing + 14;
-    const hallWidth = 9;
-    const hallHeight = 5.5;
+    const hallWidth = 9.2;
+    const hallHeight = 5.6;
     const endZ = -hallLength + 5;
 
     // Game State
     let gameStage = 1; // 1: Intro, 2: Pack, 3: Quiz, 4: Bubbles, 5: 2027 Portal Open
     const packedIds = new Set();
     let activePhotoId = null;
+    let nearestClosedFrame = null;
 
     // 2. Scene, Camera, Renderer
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(0x10081a);
-    scene.fog = new THREE.FogExp2(0x10081a, 0.024);
+    scene.fog = new THREE.FogExp2(0x10081a, 0.018);
 
-    const camera = new THREE.PerspectiveCamera(65, window.innerWidth / window.innerHeight, 0.1, 130);
-    camera.position.set(0, 1.8, 4);
+    const camera = new THREE.PerspectiveCamera(65, window.innerWidth / window.innerHeight, 0.1, 150);
+    camera.position.set(0, 1.85, 4);
 
     const renderer = new THREE.WebGLRenderer({ antialias: true });
     renderer.setSize(window.innerWidth, window.innerHeight);
@@ -310,8 +329,9 @@
     ceiling.position.set(0, hallHeight, -(hallLength / 2) + 4);
     scene.add(ceiling);
 
-    // 5. Photo Frames
-    const clickablePhotos = [];
+    // 5. 20 Photo Frames + 3D Velvet Curtains
+    const framesData = [];
+    const clickableMeshes = [];
     const textureLoader = new THREE.TextureLoader();
     textureLoader.setCrossOrigin('anonymous');
 
@@ -329,44 +349,79 @@
       ctx.textAlign = 'center';
       ctx.fillText(`2026 Memory #${num}`, 256, 185);
       ctx.font = '20px Segoe UI';
-      ctx.fillText('Tap to Pack for 2027 ❤️', 256, 230);
+      ctx.fillText('Upload photo via /admin.html', 256, 230);
       return new THREE.CanvasTexture(c);
     }
 
     const goldMat = new THREE.MeshStandardMaterial({ color: 0xd4af37, metalness: 0.75, roughness: 0.25 });
+    const curtainMat = new THREE.MeshStandardMaterial({ color: 0x8f1537, roughness: 0.9, metalness: 0.1 });
+    const rodMat = new THREE.MeshStandardMaterial({ color: 0xe6c35c, metalness: 0.85, roughness: 0.2 });
 
     for (let i = 0; i < totalFrames; i++) {
       const isLeft = i % 2 === 0;
       const row = Math.floor(i / 2);
-      const zPos = -2 - row * spacing;
+      const zPos = -2.5 - row * spacing;
       const xPos = isLeft ? -hallWidth / 2 + 0.08 : hallWidth / 2 - 0.08;
       const rotY = isLeft ? Math.PI / 2 : -Math.PI / 2;
 
       const group = new THREE.Group();
-      group.position.set(xPos, 2.3, zPos);
+      group.position.set(xPos, 2.35, zPos);
       group.rotation.y = rotY;
 
-      const frame = new THREE.Mesh(new THREE.BoxGeometry(2.85, 2.15, 0.12), goldMat);
+      // Gold Frame
+      const frame = new THREE.Mesh(new THREE.BoxGeometry(2.9, 2.2, 0.12), goldMat);
       group.add(frame);
 
+      // Photo Plane
       const url = photoUrls[i];
       const tex = url ? textureLoader.load(url) : createPlaceholderTexture(i + 1);
       tex.colorSpace = THREE.SRGBColorSpace;
 
       const photoMesh = new THREE.Mesh(
-        new THREE.PlaneGeometry(2.6, 1.9),
+        new THREE.PlaneGeometry(2.65, 1.95),
         new THREE.MeshBasicMaterial({ map: tex })
       );
       photoMesh.position.z = 0.07;
-      photoMesh.userData = { id: i, photoUrl: url || tex.image.toDataURL() };
+      photoMesh.userData = { type: 'photo', frameIndex: i, photoUrl: url || tex.image.toDataURL() };
       group.add(photoMesh);
-      clickablePhotos.push(photoMesh);
+      clickableMeshes.push(photoMesh);
 
-      const lamp = new THREE.PointLight(0xffe0b2, 1.5, 7);
-      lamp.position.set(0, 1.6, 1.1);
-      group.add(lamp);
+      // Curtain Rod on top
+      const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 3.1, 10), rodMat);
+      rod.rotation.z = Math.PI / 2;
+      rod.position.set(0, 1.15, 0.16);
+      group.add(rod);
+
+      // Left & Right Velvet Curtain Panels covering the photo
+      const leftCurtain = new THREE.Mesh(new THREE.BoxGeometry(1.42, 2.22, 0.06), curtainMat);
+      leftCurtain.position.set(-0.71, 0, 0.14);
+      leftCurtain.userData = { type: 'curtain', frameIndex: i };
+      group.add(leftCurtain);
+
+      const rightCurtain = new THREE.Mesh(new THREE.BoxGeometry(1.42, 2.22, 0.06), curtainMat);
+      rightCurtain.position.set(0.71, 0, 0.14);
+      rightCurtain.userData = { type: 'curtain', frameIndex: i };
+      group.add(rightCurtain);
+
+      clickableMeshes.push(leftCurtain, rightCurtain);
+
+      // Warm Gallery Spotlight above each frame
+      if (i % 2 === 0) {
+        const lamp = new THREE.PointLight(0xffe0b2, 2.2, 11);
+        lamp.position.set(0, 2.2, 4.5);
+        group.add(lamp);
+      }
 
       scene.add(group);
+      framesData.push({
+        index: i,
+        worldPos: new THREE.Vector3(xPos, 2.35, zPos),
+        leftCurtain,
+        rightCurtain,
+        isOpen: false,
+        openProgress: 0, // 0 = closed, 1 = fully open
+        photoUrl: photoMesh.userData.photoUrl
+      });
     }
 
     // 6. 2027 Portal Sign + Candles + 3D Fireworks
@@ -395,7 +450,6 @@
     portalSign.position.set(0, 3.0, endZ - 4.3);
     scene.add(portalSign);
 
-    // Candles along the finale carpet
     const candleFlames = [];
     const candleMat = new THREE.MeshStandardMaterial({ color: 0xfff3e0 });
     const flameMat = new THREE.MeshBasicMaterial({ color: 0xffaa33 });
@@ -412,15 +466,14 @@
       });
     }
 
-    // 3D Fireworks System (Activates in Stage 5)
+    // 3D Fireworks System
     const fireworks = [];
     let fireworksActive = false;
     function spawnFirework() {
       const colors = [0xff4d8d, 0xffd166, 0x64dfdf, 0xff99c8, 0xc77dff];
       const color = colors[Math.floor(Math.random() * colors.length)];
       const origin = new THREE.Vector3((Math.random() - 0.5) * 6, 2.2 + Math.random() * 2.2, endZ - 2.5);
-      const count = 28;
-      for (let i = 0; i < count; i++) {
+      for (let i = 0; i < 28; i++) {
         const p = new THREE.Mesh(
           new THREE.SphereGeometry(0.05, 6, 6),
           new THREE.MeshBasicMaterial({ color })
@@ -440,6 +493,22 @@
       }
     }
 
+    // Open Curtain Action
+    const curtainPromptWrap = document.getElementById('curtainPromptWrap');
+    const openCurtainBtn = document.getElementById('openCurtainBtn');
+
+    function revealFrame(frameObj) {
+      if (!frameObj || frameObj.isOpen) return;
+      frameObj.isOpen = true;
+    }
+
+    openCurtainBtn.onclick = () => {
+      if (nearestClosedFrame) {
+        revealFrame(nearestClosedFrame);
+        curtainPromptWrap.style.display = 'none';
+      }
+    };
+
     // STAGE 1: Hold-to-Charge Logic
     let charge = 0, charging = false;
     const chargeBtn = document.getElementById('chargeBtn');
@@ -450,16 +519,12 @@
 
     function updateCharge() {
       if (gameStage !== 1) return;
-      if (charging) {
-        charge = Math.min(100, charge + 1.8);
-      } else {
-        charge = Math.max(0, charge - 0.8);
-      }
+      charge = charging ? Math.min(100, charge + 1.8) : Math.max(0, charge - 0.8);
       chargeFill.style.width = charge + '%';
       if (charge >= 100) {
         gameStage = 2;
-        ambient.intensity = 0.65;
-        dirLight.intensity = 0.7;
+        ambient.intensity = 0.72;
+        dirLight.intensity = 0.75;
         const intro = document.getElementById('intro');
         intro.style.opacity = '0';
         setTimeout(() => {
@@ -478,12 +543,12 @@
       const actionWrap = document.getElementById('stageActionWrap');
 
       if (gameStage === 2) {
-        title.innerText = `Task 1: Pack 2026 Memories for 2027 💼`;
-        sub.innerText = `Tap photos on the walls to pack them (${packedIds.size} / ${targetPackCount})`;
+        title.innerText = `Task 1: Open Curtains & Pack Memories 💼`;
+        sub.innerText = `Open curtains & tap revealed photos to pack (${packedIds.size} / ${targetPackCount})`;
         actionWrap.style.display = 'none';
       } else if (gameStage === 3) {
         title.innerText = `Task 2: 2026 Memory Checkpoint 💭`;
-        sub.innerText = `All ${targetPackCount} memories packed! Answer 4 quick questions to unlock the bridge.`;
+        sub.innerText = `5 memories packed! Answer 4 quick questions to unlock the 2027 bridge.`;
         actionWrap.innerHTML = `<button class="btn-primary" onclick="startQuiz()">Start 2026 Quiz 💭</button>`;
         actionWrap.style.display = 'flex';
       } else if (gameStage === 4) {
@@ -504,13 +569,9 @@
 
     // STAGE 2: Pack Photo Logic
     document.getElementById('packPhotoBtn').onclick = () => {
-      if (activePhotoId !== null) {
-        packedIds.add(activePhotoId);
-      }
+      if (activePhotoId !== null) packedIds.add(activePhotoId);
       document.getElementById('photoModal').style.display = 'none';
-      if (packedIds.size >= targetPackCount && gameStage === 2) {
-        gameStage = 3;
-      }
+      if (packedIds.size >= targetPackCount && gameStage === 2) gameStage = 3;
       updateTaskUI();
     };
 
@@ -559,9 +620,8 @@
           document.getElementById('quizReaction').innerText = item.react;
           setTimeout(() => {
             qIndex++;
-            if (qIndex < quizData.length) {
-              renderQuestion();
-            } else {
+            if (qIndex < quizData.length) renderQuestion();
+            else {
               document.getElementById('quizModal').style.display = 'none';
               gameStage = 4;
               updateTaskUI();
@@ -578,9 +638,7 @@
       if (el.classList.contains('popped')) return;
       el.classList.add('popped');
       poppedCount++;
-      if (poppedCount >= 4) {
-        document.getElementById('carryLoveBtn').style.display = 'inline-block';
-      }
+      if (poppedCount >= 4) document.getElementById('carryLoveBtn').style.display = 'inline-block';
     };
 
     window.open2027Portal = () => {
@@ -593,12 +651,7 @@
 
     // STAGE 5: Growing YES / Shrinking NO
     let noCount = 0;
-    const noPhrases = [
-      'Wait... are you sure? 🥺',
-      '2027 without me?! 😭',
-      'Think again... 💔',
-      'You have no choice! 😂❤️'
-    ];
+    const noPhrases = ['Wait... are you sure? 🥺', '2027 without me?! 😭', 'Think again... 💔', 'You have no choice! 😂❤️'];
     window.sayNo = () => {
       noCount++;
       document.getElementById('loveSub').innerText = noPhrases[Math.min(noCount - 1, noPhrases.length - 1)];
@@ -618,8 +671,8 @@
       };
     };
 
-    // Controls & Raycasting
-    let yaw = 0, pitch = 0, isDragging = false, prevX = 0, prevY = 0;
+    // Controls & Tap-vs-Drag Detection (Prevents accidental clicks when looking around)
+    let yaw = 0, pitch = 0, isDragging = false, prevX = 0, prevY = 0, startX = 0, startY = 0;
     let autoWalk = false, moveForward = false, moveBackward = false;
     const keys = {};
 
@@ -629,8 +682,8 @@
     function onDown(e) {
       if (e.target.tagName !== 'CANVAS') return;
       isDragging = true;
-      prevX = e.clientX || e.touches?.[0].clientX;
-      prevY = e.clientY || e.touches?.[0].clientY;
+      startX = prevX = e.clientX || e.touches?.[0].clientX;
+      startY = prevY = e.clientY || e.touches?.[0].clientY;
     }
     function onMove(e) {
       if (!isDragging) return;
@@ -653,17 +706,27 @@
     const mouse = new THREE.Vector2();
     window.addEventListener('click', (e) => {
       if (e.target.tagName !== 'CANVAS' || gameStage === 1) return;
+      // Ignore if user was dragging to look around
+      if (Math.hypot(e.clientX - startX, e.clientY - startY) > 12) return;
+
       mouse.x = (e.clientX / window.innerWidth) * 2 - 1;
       mouse.y = -(e.clientY / window.innerHeight) * 2 + 1;
       raycaster.setFromCamera(mouse, camera);
-      const hits = raycaster.intersectObjects(clickablePhotos);
+      const hits = raycaster.intersectObjects(clickableMeshes);
       if (hits.length > 0) {
-        const data = hits[0].object.userData;
-        activePhotoId = data.id;
-        document.getElementById('modalImg').src = data.photoUrl;
-        const packBtn = document.getElementById('packPhotoBtn');
-        packBtn.innerText = packedIds.has(data.id) ? 'Packed for 2027 ✅' : 'Pack for 2027 💼❤️';
-        document.getElementById('photoModal').style.display = 'flex';
+        const hitData = hits[0].object.userData;
+        const frameObj = framesData[hitData.frameIndex];
+        if (!frameObj.isOpen) {
+          // Clicking a closed curtain opens it directly too
+          revealFrame(frameObj);
+        } else if (hitData.type === 'photo') {
+          // Clicking a revealed photo zooms it in
+          activePhotoId = frameObj.index;
+          document.getElementById('modalImg').src = frameObj.photoUrl;
+          const packBtn = document.getElementById('packPhotoBtn');
+          packBtn.innerText = packedIds.has(frameObj.index) ? 'Packed for 2027 ✅' : 'Pack for 2027 💼❤️';
+          document.getElementById('photoModal').style.display = 'flex';
+        }
       }
     });
 
@@ -695,7 +758,7 @@
       camera.rotation.x = pitch;
 
       if (gameStage > 1) {
-        const speed = 0.08;
+        const speed = 0.085;
         if (autoWalk && camera.position.z > endZ + 3.0) {
           camera.position.z -= 0.048;
         } else if (autoWalk) {
@@ -713,6 +776,37 @@
         }
         camera.position.x = Math.max(-hallWidth / 2 + 1.2, Math.min(hallWidth / 2 - 1.2, camera.position.x));
         camera.position.z = Math.max(endZ + 2.2, Math.min(5, camera.position.z));
+
+        // Animate Curtains & Find Nearest Closed Curtain
+        let closest = null;
+        let minDist = 6.2; // Distance threshold to show "Open Curtain" button
+
+        framesData.forEach((f) => {
+          if (f.isOpen && f.openProgress < 1) {
+            f.openProgress = Math.min(1, f.openProgress + 0.04);
+            const p = f.openProgress;
+            // Slide & shrink curtains to the sides of the frame
+            f.leftCurtain.scale.x = Math.max(0.14, 1 - p * 0.86);
+            f.leftCurtain.position.x = -0.71 - p * 0.62;
+            f.rightCurtain.scale.x = Math.max(0.14, 1 - p * 0.86);
+            f.rightCurtain.position.x = 0.71 + p * 0.62;
+          }
+          if (!f.isOpen) {
+            const d = camera.position.distanceTo(f.worldPos);
+            if (d < minDist) {
+              minDist = d;
+              closest = f;
+            }
+          }
+        });
+
+        nearestClosedFrame = closest;
+        if (closest) {
+          openCurtainBtn.innerText = `✨ Open Curtain (Memory #${closest.index + 1})`;
+          curtainPromptWrap.style.display = 'block';
+        } else {
+          curtainPromptWrap.style.display = 'none';
+        }
       }
 
       candleFlames.forEach((f, i) => {
