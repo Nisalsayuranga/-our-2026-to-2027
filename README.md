@@ -1,21 +1,40 @@
-<div align="center">
-​✨ Our 2026 to 2027 — 3D Memory Museum ❤️
-​Carrying our favorite 2026 memories into 2027 — an interactive 3D Memory Museum made with love.
-​
+# 2026 → 2027: Our Memory Journey Museum ❤️
 
+An interactive 3D WebGL (Three.js) Memory Museum game that carries your favorite 2026 memories into 2027, featuring a private password-protected Admin Panel backed by **Vercel Blob Storage** (so no personal photos are stored in GitHub).
 
+## Folder Structure
+```text
+├── package.json
+├── index.html          # 3D Interactive 2026 → 2027 Memory Game (Public Viewer)
+├── admin.html          # Password-protected Photo Uploader (Admin Only)
+├── api/
+│   ├── photos.js       # Lists photos from Vercel Blob
+│   ├── upload.js       # Password-protected photo upload to Vercel Blob
+│   └── delete.js       # Password-protected photo deletion
+├── .gitignore
+└── README.md
+```
 
-​</div>
-​🌟 About the Project
-​Our 2026 to 2027 is a romantic, interactive 3D web experience built with Three.js and hosted on Vercel. Instead of a regular photo album, it turns our favorite 2026 moments into a walkable 3D Memory Museum with mini-tasks, leading all the way to a celebratory 2027 Portal filled with 3D fireworks and a personal New Year letter.
-​🎮 The Interactive Journey (5 Stages)
-​1. ✨ Stage 1 — Light Up 2026: Hold to charge and illuminate the dark 2026 Memory Museum to begin the journey.
-​2. 💼 Stage 2 — Pack Memories for 2027: Walk through the 3D gallery, tap on framed 2026 photos to zoom in, and pack 5 favorite memories to carry into 2027.
-​3. 💭 Stage 3 — 2026 Memory Checkpoint: Complete a fun, sweet 4-question checkpoint quiz about our year together to unlock the bridge.
-​4. 🫧 Stage 4 — Leave Negativity Behind: Pop the floating bubbles (Stress, Silly Fights, Sad Days, Overthinking) to leave 2026's worries behind and open the 2027 Portal.
-​5. 🎆 Stage 5 — Welcome to 2027: Step into 2027 under 3D fireworks, answer the final interactive "Will you walk into 2027 with me?" prompt, and read the 2027 New Year letter.
-​🔐 Private Photo Management (No Photos in GitHub)
-​All photos are stored securely in Vercel Blob Storage — zero personal images are committed to this GitHub repository.
-​Visitors only see the 3D Memory Museum (/).
-​Photos can only be uploaded or deleted via the password-protected Admin Panel (/admin.html), verified server-side using ADMIN_PASSWORD.
-​📂 Project Structure
+## Setup & Deployment Guide (GitHub + Vercel)
+
+1. **Upload to GitHub:**
+   - Extract this ZIP folder and upload all files inside it to a new GitHub repository.
+2. **Deploy on Vercel:**
+   - Go to [Vercel](https://vercel.com), click **Add New Project**, import your GitHub repository, and click **Deploy**.
+3. **Enable Vercel Blob Storage:**
+   - Open your deployed project in Vercel → go to the **Storage** tab → click **Create Database** → choose **Blob** and connect it to the project. (`BLOB_READ_WRITE_TOKEN` is added automatically.)
+4. **Set Your Admin Password:**
+   - Go to **Settings** → **Environment Variables**.
+   - Add Key: `ADMIN_PASSWORD`
+   - Add Value: Your secret password (e.g., `MySecret2026!`)
+   - Click **Save**.
+5. **Redeploy:**
+   - Go to the **Deployments** tab, click the three dots on the latest deployment, and select **Redeploy** so the environment variable takes effect.
+6. **Upload Your 2026 Photos:**
+   - Open `https://your-project-name.vercel.app/admin.html`
+   - Enter your `ADMIN_PASSWORD` and upload your 2026 photos.
+7. **Share:**
+   - Share `https://your-project-name.vercel.app/` (or turn it into a Heart QR Code using QRCode Monkey).
+
+## Customizing the 2027 Letter
+Open `index.html` and search for `<!-- YOUR 2027 LETTER -->` to edit your personal New Year message before uploading to GitHub.
