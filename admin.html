@@ -81,21 +81,25 @@
     }
 
     async function loadPhotos() {
-      const res = await fetch('/api/photos');
-      const data = await res.json();
-      const gallery = document.getElementById('gallery');
-      document.getElementById('count').innerText = (data.photos || []).length;
-      gallery.innerHTML = '';
+      try {
+        const res = await fetch('/api/photos');
+        const data = await res.json();
+        const gallery = document.getElementById('gallery');
+        document.getElementById('count').innerText = (data.photos || []).length;
+        gallery.innerHTML = '';
 
-      (data.photos || []).forEach((p) => {
-        const div = document.createElement('div');
-        div.className = 'photo-item';
-        div.innerHTML = `
-          <img src="${p.url}" loading="lazy" />
-          <button class="del-btn" onclick="deletePhoto('${p.url}')">Delete</button>
-        `;
-        gallery.appendChild(div);
-      });
+        (data.photos || []).forEach((p) => {
+          const div = document.createElement('div');
+          div.className = 'photo-item';
+          div.innerHTML = `
+            <img src="${p.url}" loading="lazy" />
+            <button class="del-btn" onclick="deletePhoto('${p.url}')">Delete</button>
+          `;
+          gallery.appendChild(div);
+        });
+      } catch (e) {
+        console.error(e);
+      }
     }
 
     async function uploadPhotos() {
@@ -115,7 +119,10 @@
         const compressed = await compressImage(files[i]);
         const res = await fetch(`/api/upload?filename=${encodeURIComponent(files[i].name)}`, {
           method: 'POST',
-          headers: { 'x-admin-password': pass },
+          headers: {
+            'x-admin-password': pass,
+            'content-type': 'application/octet-stream',
+          },
           body: compressed,
         });
 
@@ -124,7 +131,13 @@
           btn.disabled = false;
           return;
         }
-        if (res.ok) uploaded++;
+        if (!res.ok) {
+          const errData = await res.json().catch(() => ({}));
+          status.innerText = `❌ Upload Error (${res.status}): ${errData.error || 'Unknown error'}`;
+          btn.disabled = false;
+          return;
+        }
+        uploaded++;
       }
 
       status.innerText = `✅ ෆොටෝස් ${uploaded} ක් සාර්ථකව Museum එකට එකතු වුණා!`;
